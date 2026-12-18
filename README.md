@@ -1,5 +1,6 @@
 # LFP
 LFP (Linux for phone) is a project that do linux on android phones.
+Not vibecoded!
 
 # What need to create boot.img
 To build LFP you need:
