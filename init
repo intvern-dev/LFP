@@ -1,0 +1,16 @@
+#!/bin/bash
+
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+
+mount -t sysfs sysfs /sys
+mount -t proc proc /proc
+mount -t tmpfs tmpfs /tmp
+mkdir -p /dev/pts
+mount -t devpts devpts /dev/pts
+
+echo 0 > /sys/class/android_usb/android0/enable
+echo 18d1 > /sys/class/android_usb/android0/idVendor
+echo d001 > /sys/class/android_usb/android0/idProduct
+echo rndis > /sys/class/android_usb/android0/functions
+echo 1 > /sys/class/android_usb/android0/enable
+
