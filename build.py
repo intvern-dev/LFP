@@ -17,7 +17,7 @@ def s():
     Path(f"rootfs/{arch}").mkdir(parents=True, exist_ok=True)
 
     subprocess.run(["curl", "-z", f"./cache/alpine-rootfs-{arch}.tar.gz", "-o", f"cache/alpine-rootfs-{arch}.tar.gz", f"https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/{arch}/alpine-minirootfs-3.25.1-{arch}.tar.gz"])
-    subprocess.run(["sudo", "tar", "-xpzf", f"cache/alpine-rootfs-{arch}.tar.gz", "-C" f"./rootfs/{arch}"])
+    subprocess.run(["sudo", "tar", "-xpzf", f"cache/alpine-rootfs-{arch}.tar.gz", "-C", f"./rootfs/{arch}"])
 
 
     print("Where your screen? (like: /dev/fb0)")
