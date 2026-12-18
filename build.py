@@ -1,5 +1,6 @@
 import subprocess
 from pathlib import Path
+import os
 
 Path("cache").mkdir(parents=True, exist_ok=True)
 Path("rootfs").mkdir(parents=True, exist_ok=True)
@@ -23,16 +24,27 @@ def s():
     global screen
     screen = input("Screen: ")
 
-    print("Where your touchscreen? (like: /dev/input/event0)")
-    global touchscreen
-    touchscreen = input("Touchscreen: ")
+    print("Where your touchscreen? (like: /dev/input/event1)")
+    global touch
+    touch = input("Touchscreen: ")
 
     print("Where your power button? (like: /dev/input/event1)")
     global button
     button = input("Power Button: ")
 
-    print("Where your volume button (like: /dev/input/event2)")
-    global volume
-    volume = input("Volume button: ")
+    print("Where your boot.img? (like: /home/intvern-dev/nokia_3/boot.img)")
+    global image
+    image = input("Boot image: ")
 
 s()
+
+def c_image():
+    global c_arch
+    c_arch = subprocess.run(["uname", "-m"], stdout=subprocess.PIPE)
+    c_arch = c_arch.stdout.decode('utf-8').strip()
+    if not os.path.exists("cache/magiskboot"):
+        subprocess.run(["curl", "-L", "-o", "cache/magiskboot", f"https://github.com/Uevo001/magiskboot-linux/raw/refs/heads/main/{c_arch}/magiskboot"])
+    subprocess.run(["chmod", "+x", "cache/magiskboot"])
+    subprocess.run(["magiskboot", "unpack", f"{image}"])
+
+c_image()
