@@ -16,8 +16,8 @@ while arch not in a_arch:
     arch = input("Architecture: ")
 Path(f"rootfs/{arch}").mkdir(parents=True, exist_ok=True)
 
-subprocess.run(["curl", "-z", f"./cache/alpine-rootfs-{arch}.tar.gz", "-o", f"cache/alpine-rootfs-{arch}.tar.gz", f"https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/{arch}/alpine-minirootfs-3.25.1-{arch}.tar.gz"])
-subprocess.run(["sudo", "tar", "-xpzf", f"cache/alpine-rootfs-{arch}.tar.gz", "-C", f"./rootfs/{arch}"])
+subprocess.run(["curl", "-f", "-z", f"./cache/alpine-rootfs-{arch}.tar.gz", "-o", f"cache/alpine-rootfs-{arch}.tar.gz", f"https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/{arch}/alpine-minirootfs-3.25.1-{arch}.tar.gz"], check=True)
+subprocess.run(["sudo", "tar", "-xpzf", f"cache/alpine-rootfs-{arch}.tar.gz", "-C", f"./rootfs/{arch}"], check=True)
 
 print("Where your screen? (like: /dev/fb0)")
 screen = input("Screen: ")
@@ -35,21 +35,22 @@ c_arch = subprocess.run(["uname", "-m"], stdout=subprocess.PIPE)
 c_arch = c_arch.stdout.decode('utf-8').strip()
 
 if not os.path.exists("cache/magiskboot"):
-    subprocess.run(["curl", "-L", "-o", "cache/magiskboot", f"https://github.com/Uevo001/magiskboot-linux/raw/refs/heads/main/{c_arch}/magiskboot"])
+    subprocess.run([f"curl -L -o cache/magiskboot https://github.com/Uevo001/magiskboot-linux/raw/refs/heads/main/{c_arch}/magiskboot"], shell=True, check=True)
 
-subprocess.run(["chmod", "+x", "cache/magiskboot"])
-subprocess.run(["cache/magiskboot", "unpack", f"{image}"])
+subprocess.run(["chmod", "+x", "cache/magiskboot"], check=True)
+subprocess.run(["cache/magiskboot", "unpack", f"{image}"], check=True)
 
 if not os.path.exists("cache/init"):
-    subprocess.run(["curl", "-L", "-o", "cache/init", f"https://github.com/intvern-dev/LFP/raw/refs/heads/main/init"])
+    subprocess.run(["curl -L -o cache/init https://github.com/intvern-dev/LFP/raw/refs/heads/main/init"], shell=True, check=True)
 
-subprocess.run(["sudo", "cp", "cache/init", f"rootfs/{arch}"])
-subprocess.run(["sudo", "touch", f"rootfs/{arch}/etc/lfp.conf"])
-subprocess.run(["echo", "screen={screen}"])
-subprocess.run(["echo", "touch={touch}"])
-subprocess.run(["echo", "button={button}"])
-subprocess.run(["echo nameserver 8.8.8.8 > rootfs/etc/resolv.conf"], shell=True, check=True)
-subprocess.run(["sudo", "sh", "-c", f"find rootfs/{arch} | cpio -o -H newc > cache/ramdisk.cpio"])
-subprocess.run(["magiskboot", "repack", f"{image}", "LFP.img"])
-subprocess.run(["sudo", "sh", "clear.sh"])
+subprocess.run([f"sudo cp cache/init rootfs/{arch}"], shell=True, check=True)
+subprocess.run([f"sudo chmod +x rootfs/{arch}/init"], shell=True, check=True)
+subprocess.run([f"printf 'screen={screen}\ntouch={touch}\nbutton={button}\n' | sudo tee rootfs/{arch}/etc/lfp.conf > /dev/null"], shell=True, check=True)
+subprocess.run([f"echo 'nameserver 8.8.8.8' | sudo tee rootfs/{arch}/etc/resolv.conf > /dev/null"], shell=True, check=True)
+subprocess.run([f"curl -L -o cache/apk-tool.apk https://dl-cdn.alpinelinux.org/alpine/v3.25/main/{c_arch}/apk-tools-static-3.0.13-r0.apk && tar -xpzf cache/apk-tool.apk -C cache/"], shell=True, check=True)
+subprocess.run([f"sudo cache/sbin/apk.static -X https://dl-cdn.alpinelinux.org/alpine/v3.25/main/ -X https://dl-cdn.alpinelinux.org/alpine/v3.25/community/ -U --allow-untrusted --root rootfs/{arch} --arch {arch} add --no-cache dropbear"], shell=True, check=True)
+subprocess.run(["sudo rm -f ramdisk.cpio"], shell=True, check=True)
+subprocess.run([f"sudo sh -c 'cd rootfs/{arch} && find . | cpio -o -H newc' > ramdisk.cpio"], shell=True, check=True)
+subprocess.run([f"cache/magiskboot repack {image} LFP.img"], shell=True, check=True)
+subprocess.run(["sudo sh clear.sh"], shell=True, check=True)
 print("Success! Now you need flash LFP.img to boot")
