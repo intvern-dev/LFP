@@ -9,8 +9,13 @@ Termux/ADB
 Unlocked bootloader
 Linux on pc.
 
-# Building
-You need build.py from this repository.
+# Depencies
+You need download 
+qemu-{phone-arch}-static
+for debian/ubuntu:
+sudo apt install qemu-{phone-arch}-static
+for fedora:
+sudo dnf install qemu-{phone-arch}-static
 
 ``` Start
 python build.py
