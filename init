@@ -16,8 +16,8 @@ echo rndis > /sys/class/android_usb/android0/functions
 echo 1 > /sys/class/android_usb/android0/enable
 
 for i in 1 2 3 4 5; do
-    if ip link show usb0 >/dev/null 2>&1: then IFACE=usb0; break
-    elif ip link show rndis0 >/dev/null 2>&1: then IFACE=rndis0; break
+    if ip link show usb0 >/dev/null 2>&1; then IFACE=usb0; break
+    elif ip link show rndis0 >/dev/null 2>&1; then IFACE=rndis0; break
     fi
     sleep 1
 done
