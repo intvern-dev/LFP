@@ -17,11 +17,13 @@ sudo apt install qemu-{phone-arch}-static
 for fedora:
 sudo dnf install qemu-{phone-arch}-static
 
+
+
+# How do it
+
 ``` Start
 python build.py
 ```
-
-# How do it
 
 First question:
 Architecture. If you dont know open ADB/Termux and type:
