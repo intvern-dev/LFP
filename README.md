@@ -9,16 +9,6 @@ Termux/ADB
 Unlocked bootloader
 Linux on pc.
 
-# Depencies
-You need download 
-qemu-{phone-arch}-static
-for debian/ubuntu:
-sudo apt install qemu-{phone-arch}-static
-for fedora:
-sudo dnf install qemu-{phone-arch}-static
-
-
-
 # How do it
 
 ``` Start
