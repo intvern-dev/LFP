@@ -30,6 +30,7 @@ fi
 
 mkdir -p /etc/dropbear
 chmod 700 /etc/dropbear
+echo "root:lfp" | chpasswd
 dropbear -p 22 -R -B &
 
 exec /sbin/init
