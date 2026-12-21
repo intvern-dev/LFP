@@ -43,14 +43,26 @@ subprocess.run(["cache/magiskboot", "unpack", f"{image}"], check=True)
 if not os.path.exists("cache/init"):
     subprocess.run(["curl -L -o cache/init https://github.com/intvern-dev/LFP/raw/refs/heads/main/init"], shell=True, check=True)
 
+
+if not os.path.exists("cache/install.sh"):
+    subprocess.run(["curl -L -o cache/install.sh https://github.com/intvern-dev/LFP/raw/refs/heads/main/install.sh"], shell=True, check=True)
+
 subprocess.run([f"sudo cp cache/init rootfs/{arch}"], shell=True, check=True)
 subprocess.run([f"sudo chmod +x rootfs/{arch}/init"], shell=True, check=True)
+
+subprocess.run([f"sudo cp cache/install.sh rootfs/{arch}"], shell=True, check=True)
+subprocess.run([f"sudo chmod +x rootfs/{arch}/install.sh"], shell=True, check=True)
+
 subprocess.run([f"printf 'screen={screen}\ntouch={touch}\nbutton={button}\n' | sudo tee rootfs/{arch}/etc/lfp.conf > /dev/null"], shell=True, check=True)
 subprocess.run([f"echo 'nameserver 8.8.8.8' | sudo tee rootfs/{arch}/etc/resolv.conf > /dev/null"], shell=True, check=True)
+
 subprocess.run([f"curl -L -o cache/apk-tool.apk https://dl-cdn.alpinelinux.org/alpine/v3.25/main/{c_arch}/apk-tools-static-3.0.13-r0.apk && tar -xpzf cache/apk-tool.apk -C cache/"], shell=True, check=True)
 subprocess.run([f"sudo cache/sbin/apk.static -X https://dl-cdn.alpinelinux.org/alpine/v3.25/main/ -X https://dl-cdn.alpinelinux.org/alpine/v3.25/community/ -U --allow-untrusted --root rootfs/{arch} --arch {arch} add --no-cache dropbear"], shell=True, check=True)
+
 subprocess.run(["sudo rm -f ramdisk.cpio"], shell=True, check=True)
 subprocess.run([f"sudo sh -c 'cd rootfs/{arch} && find . | cpio -o -H newc' > ramdisk.cpio"], shell=True, check=True)
+
 subprocess.run([f"cache/magiskboot repack {image} LFP.img"], shell=True, check=True)
 subprocess.run(["sudo sh clear.sh"], shell=True, check=True)
+
 print("Success! Now you need flash LFP.img to boot")
