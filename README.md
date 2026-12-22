@@ -86,3 +86,8 @@ For test you can type:
 ``` Bash
 cat /dev/urandom > /dev/graphics/fb0
 ```
+
+sudo sysctl -w net.ipv4.ip_forward=1
+
+sudo firewall-cmd --zone=FedoraWorkstation --add-masquerade
+sudo firewall-cmd --zone=trusted --add-interface={name}
