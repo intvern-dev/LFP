@@ -1,1 +1,11 @@
+#!/bin/sh
+
+# install yaft
+apk add git make gcc musl-dev linux-headers ncurces
+git clone https://github.com/uobikiemukot/yaft.git
+cd yaft
+make
+make install
+# test yaft
+yaft dialog --yesno "Welcome" 9 32
 
