@@ -45,3 +45,39 @@ event3 idk
 event4 idk
 event5 idk
 event6 is F11 and F12
+
+Next question: Where your boot.img?
+You need find it or dump.
+Now type full path, mine is /home/intvern-dev/boot.img
+
+# Installation
+First you need enternet. I did only RNDIS now.
+Do this command
+
+``` Bash
+sudo ip link show
+```
+
+Now connect your flashed phone and type this command
+
+``` Bash
+sudo ip link show
+```
+
+You can find new device. Copy name of this device, mine is `enp0s26u1u4`
+Now type:
+
+``` Bash
+sudo ip addr add 192.168.137.1/24 dev {name}
+sudo ip link set {name} up
+```
+Now you can connect:
+``` Bash
+ssh root@192.168.137.2
+```
+Password is `lfp`, i recommend set another password by changing it in `init`.
+
+Also you can use `connect.sh`
+``` Bash
+sh connect.sh
+```
