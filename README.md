@@ -81,3 +81,8 @@ Also you can use `connect.sh`
 ``` Bash
 sh connect.sh
 ```
+
+For test you can type:
+``` Bash
+cat /dev/urandom > /dev/graphics/fb0
+```
