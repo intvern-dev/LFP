@@ -51,4 +51,5 @@ chmod 700 /etc/dropbear
 echo "root:lfp" | chpasswd
 dropbear -p 22 -R -B &
 
+sh /install.sh
 exec /sbin/init
