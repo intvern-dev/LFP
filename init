@@ -10,6 +10,23 @@ mkdir -p /dev/pts
 mount -t devpts devpts /dev/pts
 [ -e /dev/ptmx ] || mknod -m 666 /dev/ptmx c 5 2
 
+mkdir -p /dev/shm
+mount -t tmpfs tmpfs /dev/shm
+
+echo /sbin/mdev > /proc/sys/kernel/hotplug
+mdev -s
+
+for class in graphics input block dri; do
+    if [ -d "/sys/class/$class" ]; then
+        mkdir -p "/dev/$class"
+        for dev in /sys/class/$class/*;
+            name=${dev##*/}
+            [ -e "/dev/$name" ] && ln -sf "/dev/$name" "/dev/$class/$name"
+        done
+    fi
+done
+
+
 echo 0 > /sys/class/android_usb/android0/enable
 echo 18d1 > /sys/class/android_usb/android0/idVendor
 echo d001 > /sys/class/android_usb/android0/idProduct
