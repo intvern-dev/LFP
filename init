@@ -19,7 +19,7 @@ mdev -s
 for class in graphics input block dri; do
     if [ -d "/sys/class/$class" ]; then
         mkdir -p "/dev/$class"
-        for dev in /sys/class/$class/*;
+        for dev in /sys/class/$class/*; do
             name=${dev##*/}
             [ -e "/dev/$name" ] && ln -sf "/dev/$name" "/dev/$class/$name"
         done
