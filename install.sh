@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # install yaft
-apk add git make gcc musl-dev linux-headers ncurces
+apk add git make gcc musl-dev linux-headers ncurses
 git clone https://github.com/uobikiemukot/yaft.git
 cd yaft
 make
