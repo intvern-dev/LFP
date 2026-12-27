@@ -91,3 +91,6 @@ sudo sysctl -w net.ipv4.ip_forward=1
 
 sudo firewall-cmd --zone=FedoraWorkstation --add-masquerade
 sudo firewall-cmd --zone=trusted --add-interface={name}
+
+# Tested on
+On pc i have fedora. Phone is Nokia 3 and i can say i works good!
