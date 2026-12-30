@@ -28,6 +28,9 @@ touch = input("Touchscreen: ")
 print("Where your power button? (like: /dev/input/event0)")
 button = input("Power Button: ")
 
+print("What's your stock android?")
+android = input("Android: ")
+
 print("Where your boot.img? (like: /home/intvern-dev/nokia_3/boot.img)")
 image = input("Boot image: ")
 
@@ -53,7 +56,7 @@ subprocess.run([f"sudo chmod +x rootfs/{arch}/init"], shell=True, check=True)
 subprocess.run([f"sudo cp cache/install.sh rootfs/{arch}"], shell=True, check=True)
 subprocess.run([f"sudo chmod +x rootfs/{arch}/install.sh"], shell=True, check=True)
 
-subprocess.run([f"printf 'screen={screen}\ntouch={touch}\nbutton={button}\n' | sudo tee rootfs/{arch}/etc/lfp.conf > /dev/null"], shell=True, check=True)
+subprocess.run([f"printf 'screen={screen}\ntouch={touch}\nbutton={button}\nandroid={android}' | sudo tee rootfs/{arch}/etc/lfp.conf > /dev/null"], shell=True, check=True)
 subprocess.run([f"echo 'nameserver 8.8.8.8' | sudo tee rootfs/{arch}/etc/resolv.conf > /dev/null"], shell=True, check=True)
 
 subprocess.run([f"curl -L -o cache/apk-tool.apk https://dl-cdn.alpinelinux.org/alpine/v3.25/main/{c_arch}/apk-tools-static-3.0.13-r0.apk && tar -xpzf cache/apk-tool.apk -C cache/"], shell=True, check=True)
