@@ -14,10 +14,16 @@ make install
 # configure storage
 
 # install system in patition
+parts=$(ls /dev/block | grep mmcblk)
 
-# TO-DO
+yaft dialog --no-items --menu "Choose partition for linux (partition 'system' is recomended)" 0 0 0 $parts 2>/tmp/sys_part
 
-# install de
+SYS_PART=$(cat /tmp/sys_part)
+
+mkdir -p /system
+mount -t ext4 "/dev/block/$SYS_PART" /system
+
+#install de
 yaft dialog --msgbox "Welcome" 0 0
 yaft dialog --msgbox "Make sure that you setup network" 0 0
 DE=$(dialog --stdout --menu "Choose Desktop" 0 0 0 "Plasma" "650-850MB" "Gnome" "900-1200MB" "Mate" "500-650" "XFCE" "450-600M" "LXQt" "350-450MB" "Sway" "250-350MB" "Console" "25-45MB" ) # Output like Plasma
