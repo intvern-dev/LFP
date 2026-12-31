@@ -45,6 +45,7 @@ elif [ $DE == "Mate" ]; then
 
 elif [ $DE == "XFCE" ]; then
  apk add xfce4 xfce4-terminal xfce4-screensaver lightdm-gtk-greeter font-dejavu
+ startxfce4
 
 elif [ $DE == "LXQt" ]; then
  apk add lxqt-desktop lximage-qt pavucontrol-qt font-dejavu
