@@ -59,7 +59,7 @@ subprocess.run([f"sudo chmod +x rootfs/{arch}/install.sh"], shell=True, check=Tr
 subprocess.run([f"printf 'screen={screen}\ntouch={touch}\nbutton={button}\nandroid={android}' | sudo tee rootfs/{arch}/etc/lfp.conf > /dev/null"], shell=True, check=True)
 subprocess.run([f"echo 'nameserver 8.8.8.8' | sudo tee rootfs/{arch}/etc/resolv.conf > /dev/null"], shell=True, check=True)
 
-subprocess.run([f"curl -L -o cache/apk-tool.apk https://dl-cdn.alpinelinux.org/alpine/v3.25/main/{c_arch}/apk-tools-static-3.0.13-r0.apk && tar -xpzf cache/apk-tool.apk -C cache/"], shell=True, check=True)
+subprocess.run([f"curl -L -o cache/apk-tool.apk https://dl-cdn.alpinelinux.org/alpine/v3.25/main/{c_arch}/apk-tools-static-3.0.15-r0.apk && tar -xpzf cache/apk-tool.apk -C cache/"], shell=True, check=True)
 subprocess.run([f"sudo cache/sbin/apk.static -X https://dl-cdn.alpinelinux.org/alpine/v3.25/main/ -X https://dl-cdn.alpinelinux.org/alpine/v3.25/community/ -U --allow-untrusted --root rootfs/{arch} --arch {arch} add --no-cache dropbear dialog"], shell=True, check=True)
 
 subprocess.run(["sudo rm -f ramdisk.cpio"], shell=True, check=True)
