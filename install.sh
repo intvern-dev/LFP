@@ -44,7 +44,7 @@ elif [ $DE == "Mate" ]; then
  apk add $gvfs_pkgs
 
 elif [ $DE == "XFCE" ]; then
- apk add xfce4 xfce4-terminal xfce4-screensaver lightdm-gtk-greeter font-dejavu
+ apk add xfce4 xfce4-terminal xfce4-screensaver lightdm-gtk-greeter font-dejavu xorg-server xf86-video-fbdev xf86-input-libinput eudev
  startxfce4
 
 elif [ $DE == "LXQt" ]; then
