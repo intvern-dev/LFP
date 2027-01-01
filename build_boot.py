@@ -46,7 +46,10 @@ subprocess.run(["cache/magiskboot", "unpack", f"{image}"], check=True)
 if not os.path.exists("cache/init"):
     subprocess.run(["curl -L -o cache/init https://github.com/intvern-dev/LFP/raw/refs/heads/main/init"], shell=True, check=True)
 
-subprocess.run([f"printf 'screen={screen}\ntouch={touch}\nbutton={button}\nandroid={android}' | sudo tee rootfs/{arch}/etc/lfp.conf > /dev/null"], shell=True, check=True)
+subprocess.run([f"cp cache/init rootfs/{arch}"], shell=True, check=True)
+subprocess.run([f"chmod +x rootfs/{arch}/init"], shell=True, check=True)
+
+subprocess.run([f"printf 'screen={screen}\ntouch={touch}\nbutton={button}' | sudo tee rootfs/{arch}/etc/lfp.conf > /dev/null"], shell=True, check=True)
 subprocess.run([f"echo 'nameserver 8.8.8.8' | sudo tee rootfs/{arch}/etc/resolv.conf > /dev/null"], shell=True, check=True)
 
 subprocess.run([f"curl -L -o cache/apk-tool.apk https://dl-cdn.alpinelinux.org/alpine/v3.25/main/{c_arch}/apk-tools-static-3.0.15-r0.apk && tar -xpzf cache/apk-tool.apk -C cache/"], shell=True, check=True)
