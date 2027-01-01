@@ -54,6 +54,7 @@ dropbear -p 22 -R -B &
 setuped=$(cat /etc/lfp.conf | grep setuped)
 
 if [ $setuped == "setuped=no" ]; then
-    wget -O 
+    wget -O install.sh https://raw.githubusercontent.com/intvern-dev/LFP/refs/heads/main/install.sh
+    wget -O patch.sh https://raw.githubusercontent.com/intvern-dev/LFP/refs/heads/main/patch.sh
 
 exec /sbin/init
