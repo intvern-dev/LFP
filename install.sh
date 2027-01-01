@@ -5,8 +5,11 @@ arch=$(uname -m)
 # install yaft
 apk add git make gcc musl-dev linux-headers ncurses
 git clone https://github.com/uobikiemukot/yaft.git
+git clone https://github.com/intvern-dev/LFP.git
 cd yaft
 export LANG=en_US.UTF-8
+cp ../LFP/patch.sh .
+sh patch.sh
 make
 make install
 # make install
