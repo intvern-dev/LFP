@@ -50,8 +50,12 @@ if not os.path.exists("cache/init"):
 if not os.path.exists("cache/install.sh"):
     subprocess.run(["curl -L -o cache/install.sh https://github.com/intvern-dev/LFP/raw/refs/heads/main/install.sh"], shell=True, check=True)
 
-subprocess.run([f"sudo cp cache/init rootfs/{arch}"], shell=True, check=True)
-subprocess.run([f"sudo chmod +x rootfs/{arch}/init"], shell=True, check=True)
+if not os.path.exists("cache/patch.sh"):
+    subprocess.run(["curl -L -o cache/install.sh https://github.com/intvern-dev/LFP/raw/refs/heads/main/install.sh"], shell=True, check=True)
+
+
+subprocess.run([f"sudo cp cache/patch.sh rootfs/{arch}"], shell=True, check=True)
+subprocess.run([f"sudo chmod +x rootfs/{arch}/patch.sh"], shell=True, check=True)
 
 subprocess.run([f"sudo cp cache/install.sh rootfs/{arch}"], shell=True, check=True)
 subprocess.run([f"sudo chmod +x rootfs/{arch}/install.sh"], shell=True, check=True)
