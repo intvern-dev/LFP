@@ -51,5 +51,9 @@ chmod 700 /etc/dropbear
 echo "root:lfp" | chpasswd
 dropbear -p 22 -R -B &
 
-sh /install.sh
+setuped=$(cat /etc/lfp.conf | grep setuped)
+
+if [ $setuped == "setuped=no" ]; then
+    wget -O 
+
 exec /sbin/init
